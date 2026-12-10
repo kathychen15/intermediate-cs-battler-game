@@ -1,6 +1,7 @@
 import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.io.PrintStream;
+import java.rmi.server.LogStream;
 import java.util.ArrayList;
 
 /**
@@ -16,6 +17,19 @@ import java.util.ArrayList;
  * The Screen remembers the last LOG_LINES lines printed and shows them under
  * the picture, so they are still there after the screen is redrawn.
  */
+
+
+
+// class Screen {
+//         -player: Player
+//         -enemy: Player
+//         -terminal: PrintStream
+//         -log: ArrayList~String~
+//         +render() void
+//         +pause(ms: int)$ void
+//         -draw(canvas: char[][], sprite: Sprite, x: int, y: int) void
+//     }
+
 public class Screen {
 
     public static final int WIDTH = 80; // columns inside the border
@@ -41,6 +55,8 @@ public class Screen {
         this.player = player;
         this.enemy = enemy;
         this.log = new ArrayList<String>();
+        Character.setScreen(this);
+
         // TODO (Sprites): you have to give THIS SCREEN to each sprite so it can make render animations. 
         // find both sprites by looking at the player.
         // for example: sprite.setScreen(this);
